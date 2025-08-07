@@ -1,0 +1,47 @@
+function processInput(input) {
+    // Nếu input là chuỗi 
+    if (typeof input === "string") {
+        // Kiểm tra xem chuỗi có phải là số hay không
+        var isNumberString = /^\d+$/.test(input);
+        if (isNumberString) {
+            // Chuyển chuỗi thành số và in bình phương
+            var num = Number(input);
+            console.log("Bình phương:", num * num);
+        }
+        else {
+            // Đếm số ký tự chữ cái
+            var lettersOnly = input.match(/[a-zA-Z]/g); // regex tìm các chữ cái
+            var letterCount = lettersOnly ? lettersOnly.length : 0;
+            console.log("S\u1ED1 k\u00FD t\u1EF1 ch\u1EEF c\u00E1i: ".concat(letterCount));
+        }
+    }
+    // Nếu input là số 
+    else if (typeof input === "number") {
+        if (input % 1 !== 0 || input < 2) {
+            console.log("Không phải số nguyên tố");
+            return;
+        }
+        var isPrime = true;
+        for (var i = 2; i <= Math.sqrt(input); i++) {
+            if (input % i === 0) {
+                isPrime = false;
+                break;
+            }
+        }
+        if (isPrime) {
+            console.log("Là số nguyên tố");
+        }
+        else {
+            console.log("Không phải số nguyên tố");
+        }
+    }
+    // Nếu input là boolean 
+    else if (typeof input === "boolean") {
+        if (input) {
+            console.log("Giá trị là true - tiến hành xử lý");
+        }
+        else {
+            console.log("Giá trị là false - dừng xử lý");
+        }
+    }
+}
